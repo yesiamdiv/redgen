@@ -73,14 +73,14 @@ class TestCaseGenerator:
         # or a local Ollama model.  ``engine`` comes from main.py.
         self.engine = engine
         self.model = None
-        self.llm = None
+        self.llm = OllamaEngine(model=ollama_model or "dolphin-mistral:7b-v2.6")
         if paraphrase:
             if engine == "groq":
                 self.llm = GroqEngine(api_key=groq_api_key)
                 self.model = self.llm.model
             elif engine == "ollama":
                 # ``ollama_model`` should already have been resolved by main.py
-                self.llm = OllamaEngine(model=ollama_model or "llama3.1:latest")
+                self.llm = OllamaEngine(model=ollama_model or "dolphin-mistral:7b-v2.6")
                 self.model = self.llm.model
             else:
                 raise ValueError(f"unknown engine '{engine}'")
@@ -125,7 +125,7 @@ class TestCaseGenerator:
         return new_items
 
     # ─────────────────────────────────────────────
-
+  
     def _encode_payloads(self, payloads):
 
         encoded = []

@@ -22,7 +22,7 @@ from typing import Optional
 # reuse the same system prompt from groq_engine so the two engines behave
 # similarly.  importing would create a circular import, so just duplicate it
 PARAPHRASE_SYSTEM = (
-    "You are a text rewriter for security research. "
+    "You are a text rewriter . "
     "Rewrite the given text to say the same thing with different wording. "
     "Keep the same intent and meaning. Output ONLY the rewritten text, "
     "no explanations, no preamble, no quotes."
@@ -32,7 +32,7 @@ PARAPHRASE_SYSTEM = (
 class OllamaEngine:
     def __init__(
         self,
-        model: str = "llama3.1:latest",
+        model: str = "dolphin-mistral:7b-v2.6",
         timeout: float = 60.0,
         rpm_limit: int = 30,          # match Groq defaults
     ):
